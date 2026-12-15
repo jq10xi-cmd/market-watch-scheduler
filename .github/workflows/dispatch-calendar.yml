@@ -1,0 +1,20 @@
+name: Dispatch Refresh Calendar
+
+on:
+  schedule:
+    - cron: "17 11 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: dispatch-calendar
+  cancel-in-progress: false
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Start Refresh Calendar
+        env:
+          GH_TOKEN: ${{ secrets.MARKET_WATCH_PAT }}
+        run: gh workflow run refresh-calendar.yml --repo jq10xi-cmd/market-watch --ref main

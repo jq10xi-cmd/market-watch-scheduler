@@ -1,0 +1,13 @@
+name: Schedule Heartbeat
+
+on:
+  schedule:
+    - cron: "11 * * * *"
+  workflow_dispatch:
+
+jobs:
+  heartbeat:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Prove GitHub schedule is firing here
+        run: echo "schedule heartbeat $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
