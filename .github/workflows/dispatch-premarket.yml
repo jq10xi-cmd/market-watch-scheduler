@@ -17,4 +17,5 @@ jobs:
       - name: Start Refresh Pre-Market
         env:
           GH_TOKEN: ${{ secrets.MARKET_WATCH_PAT }}
+        # Re-register weekday premarket cron with GitHub Actions.
         run: gh workflow run refresh-premarket.yml --repo jq10xi-cmd/market-watch --ref main
