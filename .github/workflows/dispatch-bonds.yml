@@ -1,8 +1,6 @@
 name: Dispatch Refresh Bonds
 
 on:
-  schedule:
-    - cron: "33 23 * * *"
   workflow_dispatch:
 
 concurrency:
