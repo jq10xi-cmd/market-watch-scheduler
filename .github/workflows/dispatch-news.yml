@@ -1,8 +1,6 @@
 name: Dispatch Refresh News
 
 on:
-  schedule:
-    - cron: "18 * * * *"
   workflow_dispatch:
 
 concurrency:
