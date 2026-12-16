@@ -1,9 +1,17 @@
-# Market Watch Scheduler
+# Market Watch scheduler
 
-Public GitHub Actions schedules for the private [market-watch](https://github.com/jq10xi-cmd/market-watch) repo.
+Public cron entrypoint for the private [market-watch](https://github.com/jq10xi-cmd/market-watch) repo.
 
-GitHub is not delivering `schedule` events inside that private repository. This public repo owns the cron timers and starts each Market Watch workflow with `workflow_dispatch`.
+GitHub does not reliably deliver `schedule` events to many small workflows. This repo runs **one** workflow every 5 minutes (`Dispatch Due Market Watch Jobs`), which starts the private workflows that are due:
 
-## Secret
+| Private workflow | UTC schedule |
+| --- | --- |
+| Refresh Market Watch | `:03,:13,:23,:33,:43,:53` every hour |
+| Keep Market Watch Online | `:05,:15,:25,:35,:45,:55` every hour |
+| Refresh News | `:18` every hour |
+| Refresh Calendar | `11:17` daily |
+| Refresh Bonds | `23:33` daily |
+| Append StockWe Sectors | `04:19` daily |
+| Refresh Pre-Market | `:07,:17,:27,:37,:47,:57` at 11–14 UTC, weekdays |
 
-Repository secret `MARKET_WATCH_PAT` must be a GitHub token with access to `jq10xi-cmd/market-watch` and the `workflow` scope.
+Secret required: `MARKET_WATCH_PAT` with `workflow` scope on `jq10xi-cmd/market-watch`.
