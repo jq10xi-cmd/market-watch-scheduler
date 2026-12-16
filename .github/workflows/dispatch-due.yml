@@ -1,0 +1,42 @@
+name: Dispatch Due Market Watch Jobs
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Dispatch every job now, ignoring the schedule window"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+concurrency:
+  group: dispatch-due
+  cancel-in-progress: false
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out scheduler
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Dispatch due Market Watch workflows
+        env:
+          GH_TOKEN: ${{ secrets.MARKET_WATCH_PAT }}
+        run: |
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then
+            python -u dispatch_due.py --force
+          else
+            python -u dispatch_due.py
+          fi
