@@ -1,8 +1,6 @@
 name: Dispatch Append StockWe Sectors
 
 on:
-  schedule:
-    - cron: "19 4 * * *"
   workflow_dispatch:
 
 concurrency:
