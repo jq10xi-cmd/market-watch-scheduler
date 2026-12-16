@@ -1,13 +1,11 @@
 name: Schedule Heartbeat
 
 on:
-  schedule:
-    - cron: "11 * * * *"
   workflow_dispatch:
 
 jobs:
   heartbeat:
     runs-on: ubuntu-latest
     steps:
-      - name: Prove GitHub schedule is firing here
-        run: echo "schedule heartbeat $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+      - name: Heartbeat moved into Dispatch Due
+        run: echo "Use Dispatch Due Market Watch Jobs for the every-5-minute schedule."
